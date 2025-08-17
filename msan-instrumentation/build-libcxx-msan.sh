@@ -17,12 +17,11 @@ cmake \
     -DCMAKE_CXX_COMPILER=clang++ \
     -DCMAKE_BUILD_TYPE=Debug \
     -DCMAKE_INSTALL_PREFIX=${INSTALL_DIR} \
-    -DLLVM_ENABLE_RUNTIMES="libcxx;libcxxabi" \
+    -DLLVM_ENABLE_RUNTIMES="libcxx;libcxxabi;libunwind" \
     -DLLVM_USE_SANITIZER=MemoryWithOrigins \
-    -DLIBCXXABI_USE_LLVM_UNWINDER=OFF \
     -DLIBCXX_INCLUDE_TESTS=OFF \
     -DLIBCXX_INCLUDE_BENCHMARKS=OFF
 
 cmake --build ${BLD_DIR} -j $(nproc) --target cxx cxxabi
-sudo cmake --build ${BLD_DIR} -j $(nproc) --target install-cxx install-cxxabi
+sudo cmake --build ${BLD_DIR} -j $(nproc) --target install-cxx install-cxxabi install-unwind
 

@@ -16,5 +16,5 @@ set(LIBCXX_MSAN_DIR "/usr/libcxx-msan")
 set(CMAKE_CXX_STANDARD_INCLUDE_DIRECTORIES ${LIBCXX_MSAN_DIR}/include/c++/v1)
 set(CMAKE_CXX_STANDARD_LIBRARIES "${LIBCXX_MSAN_DIR}/lib/libc++.a ${LIBCXX_MSAN_DIR}/lib/libc++abi.a")
 
-set(CMAKE_EXE_LINKER_FLAGS "-nostdlib++ -fsanitize=memory")
+set(CMAKE_EXE_LINKER_FLAGS "-nostdlib++ -fsanitize=memory -L${LIBCXX_MSAN_DIR}/lib -lunwind -Wl,-rpath,${LIBCXX_MSAN_DIR}/lib")
 
